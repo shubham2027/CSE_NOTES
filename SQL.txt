@@ -1,0 +1,438 @@
+	Create table student (name varchar2(20), id number(3));
+select * from student ;
+insert into student values('Ram','1','18');
+insert into student values('Rama','2','20');
+insert into student values('Ramanand','3','22');
+alter table student modify name varchar(10);
+alter table student add age number(3);
+alter table student add (gender varchar2(5), roll number(3)) ;
+desc student;
+
+create table employee (name varchar2(20), id number(3));
+select * from employee ;
+insert into employee values('Emp_1','1');
+insert into employee values('Emp_2','2');
+
+create table company (name varchar2(20), salary number(3), id number(5));
+select * from company ;
+insert into company values('member_1','100');
+insert into company values('member_2','200');
+insert into company values('member_3','500');
+
+
+19/02/2024
+create table person (ID int Primary key, First_Name varchar2(15) not null, Last_name varchar2(15),Age int);
+insert into person values('1','RAM','KUMAR','18');
+insert into person values('2','RAJ','KUMAR','17');
+insert into person values('3','RAJESH','SINGH','20');
+insert into person values('4','MUKESH','KUMAR','19');
+
+select * from person;
+select * from order_table ;
+
+create table order_table (Order_ID int Primary key, Order_Number int not null,ID int, foreign key(ID) references person(ID));
+insert into order_table values('1','111','2');
+insert into order_table values('2','112','3');
+insert into order_table values('3','113','3');
+
+drop table order_table;
+
+create table person2(ID int, FIRST_NAME varchar2(15),LAST_NAME varchar2(15),AGE int check(AGE>=18));
+insert into person2 values('1','RAJ','KUMAR','20'); 
+insert into person2 values('2','RAM','KUMAR','22'); 
+select * from person2;   
+
+
+
+-- now try using DEFAULT attribute to the specific column
+create table person3(ID int , NAME varchar2(30),CITY varchar2(20) default 'PATNA');
+insert into person3 values('1','RAM','PUNE');
+insert into person3 (ID , NAME) values('1','RAM');
+select * from person3;
+
+
+--------------------------------------------------------22/02/2024-----------------------------------------------------------------------
+
+
+create table product (id int , price number(5) , pdt_type varchar2(20));
+insert into product values('301','2000','Electronics');
+insert into product values('302','3000','Clothes');
+insert into product values('303','4000','Books');
+insert into product values('304','8000','Nothing');
+
+
+
+
+select * from product;
+
+select id , price,pdt_type,(price-(price*0.10)) from product  where (price - (price*0.10))<5000;
+select id, price , pdt_type , (price-(price*0.20)) AS Price_after_discount from product where (price - (price*0.20))<5000; 
+
+
+select pdt_type , price from product where price between 2000 and 4000;
+
+select id from product where id in('301','302');
+
+
+
+-- wild card operators( % , _ ) 
+-- 'A%a' means finding like name which starts from 'A' and ends with 'a'
+
+select pdt_type from product where pdt_type like 'E%'; --for finding 'Electronics'  it is case sensitive.
+
+
+----------------------------------------------------------------29/02/2024----------------------------------------------------------
+
+create table student (student_id int, name varchar2(15));
+insert into student values(1,'RAM');
+insert into student values(2,'RAJ');
+insert into student values(3,'RAJA');
+insert into student values(4,'RAMESH');
+select * from student;
+
+create table marks(student_id int, total_marks int);
+insert into marks values(1,95);
+insert into marks values(2,66);
+insert into marks values(3,77);
+insert into marks values(4,85);
+select * from marks;
+
+select a.student_id , a.name , b.total_marks  
+    from student a , marks b  
+	where a.student_id = b.student_id 
+    and b.total_marks > (select total_marks from marks where student_id='2');
+
+
+select a.name , a.student_id , b.total_marks from student a , marks b where a.student_id in (select b.student_id from marks where b.total_marks=77);
+
+
+
+
+create table new_table (student_id int , name varchar2(20));
+insert into new_table (select * from student where student_id between 2 and 4);
+
+select * from new_table;
+
+
+
+
+
+
+---------------------------------------------------10/04/2024-----------------------------------------------------------------
+
+
+/*DECLARE
+	message varchar(20):='Hello, World';
+BEGIN 
+	dbms_output.put_line(message);
+END;
+*/
+
+/*
+FOR DISPLAYING A NUMBER
+declare
+	a number;
+begin
+    A:= 10;
+	dbms_output.put_line('Value of A is : '||A);
+end;
+*/
+
+
+/*
+FOR DISPLAYING A NUMBER FROM INPUT
+declare
+	a number;
+begin
+    A:= :A;
+	dbms_output.put_line('Value of A is : '||A);
+end;
+*/
+
+
+
+/*
+begin
+	dbms_output.put_line('Welcome to Programming World');
+end;
+*/
+
+
+
+
+--------- Updating value --------
+declare
+    a number;
+	b number;
+	c number;
+	d number;
+begin
+	a:=5;
+	b:= 4;
+	c:= (a/b);
+	d:= (a**b);
+	dbms_output.put_line('updated value = '||(a-b));
+	dbms_output.put_line('updated value = '||(a+b));
+	dbms_output.put_line('updated value = '||(a*b));
+	dbms_output.put_line('value of c = '||c);
+	dbms_output.put_line('value of d = '||d);
+	
+
+end;
+
+
+	
+
+
+
+
+--------- Updating value --------
+declare
+    a number;
+	b number;
+	c number;
+begin
+	a:=5;
+	b:= 4;
+	c:= (a/b);
+	dbms_output.put_line('updated value'||'='||(a-b));
+	dbms_output.put_line('updated value'||'='||(a+b));
+	dbms_output.put_line('updated value'||'='||(a*b));
+	dbms_output.put_line('value of c = '||c);
+
+
+end;
+
+
+
+declare
+	a employee.TA%type;
+	b employee.DA%type;
+	t employee.TOTAL%type;
+	
+begin 
+	select TA , DA into a , b from employee where E_id = 1;
+	t:=a+b;
+	dbms_output.put_line('TA is'||a);
+	dbms_output.put_line('TOTAL is'||t);
+
+	update employee set total=t where E_id = 1;
+end;	
+
+
+	
+_____________________________________________17/APRIL/2024____________________________________________________________________
+declare
+	num1 number(3);
+	num2 number(3);
+	num3 number(3);
+begin
+	num1 := 50;
+	num2 := 20;
+	num3 := 30;
+if num1>num2 and num2>num3 then
+	dbms_output.put_line('Greatest number is = '||num1);
+elsif num1 < num2 and num2 > num3 then
+	dbms_output.put_line('Greatest number is = '||num2);
+else
+	dbms_output.put_line('Greatest number is = '||num1);
+end if;
+end;
+
+----------------------------------LOOPING STATEMENT----------------------------
+
+declare
+	a number;
+begin
+	a :=1;
+loop
+	dbms_output.put_line(a);
+	a := a+1;
+	exit when a>10;
+
+	end loop;
+end;
+\
+\
+
+
+
+declare
+	a number;
+begin
+	a:=1;
+while a<=10 LOOP
+	dbms_output.put_line(a);
+	a:=1+a;
+end loop;
+end;
+
+
+
+
+
+
+
+
+
+
+
+declare
+	total number;
+	i number;
+begin
+	for i in 1..10 loop
+	total:=2*i;
+	dbms_output.put_line('2 * '||i||' = '||total);
+	end loop;
+end;
+
+
+
+
+-----------------------------------------------------24/04/2024------------------------------------
+
+CREATE OR REPLACE PROCEDURE  greetings
+AS
+BEGIN dbms_output.put_line('Hello World!');
+END;
+
+
+
+BEGIN greetings;
+END;
+
+
+
+
+
+
+
+DECLARE 
+	a number;
+	b number;
+	c number;
+PROCEDURE findMin(x IN number , y IN number , z OUT number)
+	IS
+BEGIN
+	IF x < y THEN
+		z:=x;
+	else 
+		z:=y;
+	END IF;
+END;
+BEGIN 
+	a:=24;
+	b:=100;
+	findMin(a,b,c);
+	dbms_output.put_line('  MINIMUM OF ('||a||' and '||b||') is '||c);
+END;
+
+
+
+CASE BASED 
+
+declare
+	grade char(1) := 'A';
+begin
+	CASE grade
+		when 'A' then dbms_output.put_line('Excellent');
+		when 'B' then dbms_output.put_line('Very Good');
+		when 'C' then dbms_output.put_line('Well Done');
+		when 'D' then dbms_output.put_line('You Passed');
+		when 'E' then dbms_output.put_line('Better Try Again');
+		else  dbms_output.put_line('Nothing To Show');
+end case;
+end;
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+--TRIGGER  MAKING
+
+create table student(name varchar2(200),id int, age int);
+insert into  student values('RAJ','1','20');
+insert into  student values('RAM','2','21');
+
+insert into  student values('RADHA','3','24');
+update  student set age=25 where name='RAM';
+
+
+
+CREATE OR REPLACE trigger trigger1
+before INSERT or UPDATE or DELETE
+ON student
+BEGIN 
+	IF INSERTING then
+		dbms_output.put_line('Inserting done successfully');
+	ELSIF UPDATING then
+		dbms_output.put_line('Updating done successfully');
+	Else 
+		dbms_output.put_line('Deletion done successfully');
+  	END IF;
+END;
+
+
+
+
+-----------------------------------25/04/2024-----------------------------------------------------------------------
+
+updating and recording the updates in pl/sql
+
+
+
+create table student(name varchar2(200),id int, age int);
+insert into  student values('RAJ','1','20');
+insert into  student values('RAM','2','21');
+
+
+select * from student;
+
+declare 
+	num number;
+begin update student set age = 30 where name = 'RAJ';
+        
+	num := sql%rowcount;
+	dbms_output.put_line('rows affected = '||num);
+	
+	if sql%found then
+        dbms_output.put_line('record updated');
+	end if;
+	if sql%notfound then
+        dbms_output.put_line('record not updated');
+	end if;
+end;
+
+
+
+
+
+-----------------------------------------------29/04/2027---------------------------------------------------------
+
+create or replace PACKAGE my_package AS
+	PROCEDURE greet(name IN VARCHAR2);
+	FUNCTION calculate_sum(x IN NUMBER , y IN NUMBER) RETURN NUMBER;
+END my_package;
+
+create or replace PACKAGE BODY my_package AS
+	PROCEDURE greet(name IN VARCHAR2) IS
+	BEGIN
+		DBMS_OUTPUT.PUT_LINE('HELLO '||name||'!');
+	END greet;
+
+	FUNCTION calculate_sum(x IN NUMBER , y IN NUMBER) RETURN NUMBER IS
+		BEGIN 
+			return x + y;
+	END calculate_sum;
+END my_package;
+
+
+DECLARE 
+    result number;
+BEGIN 
+	my_package.greet(' ANKIT  ');
+	result:=my_package.calculate_sum(4,6);
+	DBMS_OUTPUT.PUT_LINE('The sum is = '||result||'.');
+END;
